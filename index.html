@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SellPro 🚀</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0b1120;
+  color: white;
+  padding: 25px 15px;
+}
+
+.container {
+  max-width: 650px;
+  margin: auto;
+}
+
+header {
+  background: #17243d;
+  padding: 30px;
+  border-radius: 22px;
+  margin-bottom: 25px;
+}
+
+h1 {
+  color: #60a5fa;
+  font-size: 36px;
+  margin: 0;
+}
+
+.subtitle {
+  color: #aab7cc;
+  font-size: 18px;
+}
+
+h2 {
+  margin-top: 30px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 15px;
+  margin: 8px 0;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  background: #17243d;
+  color: white;
+  font-size: 16px;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 12px;
+  background: #3b82f6;
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+button:hover {
+  background: #2563eb;
+}
+
+.ad {
+  background: #17243d;
+  padding: 20px;
+  border-radius: 16px;
+  margin-top: 15px;
+}
+
+.price {
+  color: #60a5fa;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.empty {
+  color: #94a3b8;
+  text-align: center;
+  padding: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <h1>SellPro 🚀</h1>
+  <p class="subtitle">
+    Створюй оголошення та продавай швидше
+  </p>
+</header>
+
+<h2>Створити оголошення</h2>
+
+<input id="title" placeholder="Назва товару">
+
+<input id="price" type="number" placeholder="Ціна">
+
+<textarea id="description"
+placeholder="Опис товару"></textarea>
+
+<button onclick="addAd()">
+  Опублікувати оголошення
+</button>
+
+<h2>Оголошення</h2>
+
+<div id="ads">
+  <p class="empty">Поки що оголошень немає.</p>
+</div>
+
+</div>
+
+<script>
+function addAd() {
+  const title = document.getElementById("title").value.trim();
+  const price = document.getElementById("price").value;
+  const description = document.getElementById("description").value.trim();
+
+  if (!title || !price || !description || Number(price) <= 0) {
+    alert("Заповни всі поля правильно!");
+    return;
+  }
+
+  const ads = document.getElementById("ads");
+
+  if (ads.querySelector(".empty")) {
+    ads.innerHTML = "";
+  }
+
+  const ad = document.createElement("div");
+  ad.className = "ad";
+
+  const heading = document.createElement("h3");
+  heading.textContent = title;
+
+  const amount = document.createElement("p");
+  amount.className = "price";
+  amount.textContent = Number(price).toLocaleString("uk-UA") + " грн";
+
+  const details = document.createElement("p");
+  details.textContent = description;
+
+  ad.append(heading, amount, details);
+  ads.prepend(ad);
+
+  document.getElementById("title").value = "";
+  document.getElementById("price").value = "";
+  document.getElementById("description").value = "";
+}
+</script>
+
+</body>
+</html>
